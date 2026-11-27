@@ -1,32 +1,32 @@
 # Qualitative examples (val queries)
 
-Reranking changed the first relevant rank for 307 of 1000 queries: 122 improved, 185 got worse.
+Reranking changed the first relevant rank for 308 of 1000 queries: 123 improved, 185 got worse.
 
 ## Dense retrieval finds it, BM25 misses it
 
 The labelled duplicate is not in BM25's top 10 but is ranked first by dense retrieval.
 
-*49 queries match.*
+*48 queries match.*
 
-**Query:** What are President Obama's plans for his post-presidency?
+**Query:** What is the difference between wires and cables?
 
-- Relevant (rank 1 in MPNet): What is President Obama's plan for the immediate future after the elections?
+- Relevant (rank 1 in MPNet): What is difference between wire and cable?
 - Top 3 retrieved by MPNet:
-  1. What is President Obama's plan for the immediate future after the elections? (relevant)
-  2. What will Obama do after his term?
-  3. What will Barack Obama do next after he finishes his presidency?
+  1. What is difference between wire and cable? (relevant)
+  2. What are wires?
+  3. What is wire?
 
-*BM25 first relevant rank: not in top 50; MPNet: 1; word overlap 0.29*
+*BM25 first relevant rank: not in top 50; MPNet: 1; word overlap 0.50*
 
-**Query:** What does it feel like to love someone you can't be with?
+**Query:** What are some important statistics concepts for data science?
 
-- Relevant (rank 1 in MPNet): What its like to love someone you can never be with?
+- Relevant (rank 1 in MPNet): What statistical terms, topics or concepts do I need to understand prior to learning Data Science?
 - Top 3 retrieved by MPNet:
-  1. What its like to love someone you can never be with? (relevant)
-  2. How does it feel to be in love with someone you can't never marry?
-  3. What is it like to love someone who doesn't love you?
+  1. What statistical terms, topics or concepts do I need to understand prior to learning Data Science? (relevant)
+  2. What statistics should I know to do data science?
+  3. How do data scientists use statistics?
 
-*BM25 first relevant rank: 33; MPNet: 1; word overlap 0.60*
+*BM25 first relevant rank: 26; MPNet: 1; word overlap 0.20*
 
 **Query:** Why can't humans ever stay perfectly still?
 
@@ -38,51 +38,51 @@ The labelled duplicate is not in BM25's top 10 but is ranked first by dense retr
 
 *BM25 first relevant rank: not in top 50; MPNet: 1; word overlap 0.40*
 
-**Query:** What do historians do?
+**Query:** Do college rankings really matter?
 
-- Relevant (rank 1 in MPNet): What does a historian do?
+- Relevant (rank 1 in MPNet): Does college ranking matter?
 - Top 3 retrieved by MPNet:
-  1. What does a historian do? (relevant)
-  2. What does an archaeologist do?
-  3. What are the differences between an archaeologist and a historian?
+  1. Does college ranking matter? (relevant)
+  2. Do university rankings really matter?
+  3. Does university ranking really matter?
 
-*BM25 first relevant rank: not in top 50; MPNet: 1; word overlap 0.33*
+*BM25 first relevant rank: 12; MPNet: 1; word overlap 0.29*
 
-**Query:** Why was English never the official language of U.S.?
+**Query:** How do you make instrumentals?
 
-- Relevant (rank 1 in MPNet): Why has English not been made the national language of the U.S.?
+- Relevant (rank 1 in MPNet): How do I make an instrumental?
 - Top 3 retrieved by MPNet:
-  1. Why has English not been made the national language of the U.S.? (relevant)
-  2. Why doesn't the USA have an official language?
-  3. Why is there no "official" language for the United States?
+  1. How do I make an instrumental? (relevant)
+  2. How do you produce a musical?
+  3. How is music composed and improvise?
 
-*BM25 first relevant rank: 43; MPNet: 1; word overlap 0.47*
+*BM25 first relevant rank: not in top 50; MPNet: 1; word overlap 0.38*
 
 ## The cross-encoder fixes the ranking
 
 The duplicate was not ranked first by MPNet but is ranked first after reranking.
 
-*69 queries match.*
+*70 queries match.*
 
-**Query:** What is expected from a product manegement intern at a startup?
+**Query:** How many days does it take a PAN card to arrive after printing?
 
-- Relevant (rank 1 in MPNet+CE@50): What are product management interns expected to know?
+- Relevant (rank 1 in MPNet+CE@50): How many days will it take to dispatch pan card after application has received at income tax office for further processing?
 - Top 3 retrieved by MPNet+CE@50:
-  1. What are product management interns expected to know? (relevant)
-  2. What startups in the San Francisco area are hiring product manager interns?
-  3. What is expected of a marketing intern?
+  1. How many days will it take to dispatch pan card after application has received at income tax office for further processing? (relevant)
+  2. How many days it may take to get pan card after applying from minor to major correction?
+  3. How many days will it take for me to receive a PAN card from IT Department ,provided all my documents have been verified by NSDL?
 
-*MPNet first relevant rank: 3; MPNet+CE@50: 1; word overlap 0.20*
+*MPNet first relevant rank: 5; MPNet+CE@50: 1; word overlap 0.36*
 
-**Query:** Why are iPhones costly?
+**Query:** How do you forget bad memories and move on?
 
-- Relevant (rank 1 in MPNet+CE@50): Why iphone are so costly?
+- Relevant (rank 1 in MPNet+CE@50): How do I forget a bad memory?
 - Top 3 retrieved by MPNet+CE@50:
-  1. Why iphone are so costly? (relevant)
-  2. Why are iPhones so expensive?
-  3. Why are iPhones expensive comparing to other mobile brands?
+  1. How do I forget a bad memory? (relevant)
+  2. How can I forget a bad memory?
+  3. How do I forget my past and move on?
 
-*MPNet first relevant rank: 3; MPNet+CE@50: 1; word overlap 0.50*
+*MPNet first relevant rank: 23; MPNet+CE@50: 1; word overlap 0.33*
 
 **Query:** What Language should I learn first? Spanish, Russian or French?
 
@@ -104,21 +104,31 @@ The duplicate was not ranked first by MPNet but is ranked first after reranking.
 
 *MPNet first relevant rank: 2; MPNet+CE@50: 1; word overlap 0.33*
 
-**Query:** Which is the best service daikin air conditioner repair center in hyderabad?
+**Query:** Does music serve any evolutionary purpose?
 
-- Relevant (rank 1 in MPNet+CE@50): Which is the best service daikin air conditioner service center in hyderabad?
+- Relevant (rank 1 in MPNet+CE@50): Does music provide any evolutionary advantages?
 - Top 3 retrieved by MPNet+CE@50:
-  1. Which is the best service daikin air conditioner service center in hyderabad? (relevant)
-  2. How can we find one of the best Daikin Air conditioner Repair Center in Hyderabad?
-  3. WHICH IS THE BEST SERVICE whirlpool air conditioner repair center in hyderabad?
+  1. Does music provide any evolutionary advantages? (relevant)
+  2. What is the evolutionary significance of music?
+  3. What evidence can be used to reconstruct the evolution of music?
 
-*MPNet first relevant rank: 2; MPNet+CE@50: 1; word overlap 0.92*
+*MPNet first relevant rank: 2; MPNet+CE@50: 1; word overlap 0.50*
 
 ## The cross-encoder breaks a correct ranking
 
 The duplicate was ranked first by MPNet but falls lower after reranking.
 
 *125 queries match.*
+
+**Query:** If light is energy why doesn't it have mass?
+
+- Relevant (rank 4 in MPNet+CE@50): Why does light have no mass?
+- Top 3 retrieved by MPNet+CE@50:
+  1. If light has zero mass, then as per this [math]E=mc^2[/math], light must have zero energy. Is it so?
+  2. If light has no mass, and mass is energy, how does light carry energy? If light has no mass, and momentum is mass multiplied by velocity, how does light carry momentum?
+  3. Does Light attract Light? Light is energy therefore E=mc^2. If it has mass it has gravity?
+
+*MPNet first relevant rank: 1; MPNet+CE@50: 4; word overlap 0.33*
 
 **Query:** How do I quit my job?
 
@@ -160,14 +170,4 @@ The duplicate was ranked first by MPNet but falls lower after reranking.
   3. Which is the best laptop to buy in a range of 700$, 800$ or around that?
 
 *MPNet first relevant rank: 1; MPNet+CE@50: 4; word overlap 0.43*
-
-**Query:** If light is energy why doesn't it have mass?
-
-- Relevant (rank 4 in MPNet+CE@50): Why does light have no mass?
-- Top 3 retrieved by MPNet+CE@50:
-  1. If light has zero mass, then as per this [math]E=mc^2[/math], light must have zero energy. Is it so?
-  2. If light has no mass, and mass is energy, how does light carry energy? If light has no mass, and momentum is mass multiplied by velocity, how does light carry momentum?
-  3. Does Light attract Light? Light is energy therefore E=mc^2. If it has mass it has gravity?
-
-*MPNet first relevant rank: 1; MPNet+CE@50: 4; word overlap 0.33*
 

@@ -1,47 +1,47 @@
 {
   "info": {
     "model": "sentence-transformers/all-MiniLM-L6-v2",
-    "device": "cuda",
+    "device": "cpu",
     "parameters_millions": 22.71,
     "embedding_dim": 384,
     "index_size_mb_float32": 803.2,
     "corpus_size": 522931,
-    "corpus_encode_seconds": 165.3,
-    "corpus_encode_questions_per_second": 3163.1,
+    "corpus_encode_seconds": 1018.2,
+    "corpus_encode_questions_per_second": 513.6,
     "max_seq_length": 256,
-    "search_dtype": "float16"
+    "search_dtype": "float32"
   },
   "eval": {
     "dev": {
-      "recall@1": 0.6992686715857671,
-      "recall@5": 0.9141436388978669,
-      "recall@10": 0.9510695679075827,
+      "recall@1": 0.6991436715857672,
+      "recall@5": 0.9140811388978668,
+      "recall@10": 0.9509695679075826,
       "recall@20": 0.9717733187768115,
-      "recall@50": 0.990157659081115,
-      "mrr@10": 0.8704665674603175,
-      "ndcg@10": 0.879115701612235,
+      "recall@50": 0.9901526590811149,
+      "mrr@10": 0.8704415674603174,
+      "ndcg@10": 0.8790403497760677,
       "num_queries": 4000,
-      "query_encoding_seconds": 1.325789077999616,
-      "search_seconds": 0.43016316700050083,
-      "total_retrieval_seconds": 1.7559522450001168
+      "query_encoding_seconds": 8.324947459041141,
+      "search_seconds": 16.790019375039265,
+      "total_retrieval_seconds": 25.114966834080406
     },
     "val": {
-      "recall@1": 0.6833646825396824,
-      "recall@5": 0.9052424603174603,
+      "recall@1": 0.682448015873016,
+      "recall@5": 0.9053424603174604,
       "recall@10": 0.9450003968253968,
       "recall@20": 0.9722000000000001,
       "recall@50": 0.9887809523809524,
-      "mrr@10": 0.8507293650793651,
-      "ndcg@10": 0.8619758856351581,
+      "mrr@10": 0.8499793650793651,
+      "ndcg@10": 0.8617891861604579,
       "num_queries": 1000,
-      "query_encoding_seconds": 0.20828708699991694,
-      "search_seconds": 0.08196700699954818,
-      "total_retrieval_seconds": 0.2902540939994651
+      "query_encoding_seconds": 2.228021333925426,
+      "search_seconds": 8.189406375051476,
+      "total_retrieval_seconds": 10.417427708976902
     }
   },
   "latency": {
-    "mean_ms": 7.959020679982132,
-    "median_ms": 7.725361500433792,
-    "p95_ms": 9.69383800024843
+    "mean_ms": 69.9980947887525,
+    "median_ms": 53.60704200575128,
+    "p95_ms": 139.05757892643987
   }
 }

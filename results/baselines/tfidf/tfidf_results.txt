@@ -1,18 +1,32 @@
-TF-IDF indexing time: 3.73 seconds
+TF-IDF RETRIEVAL EXPERIMENT
+================================================================================
+Indexing time: 3.77 seconds
 
---- TF-IDF Development Results ---
+--- Development Results ---
 Queries evaluated: 4000
+Recall@1: 0.5541
+Recall@5: 0.7733
 Recall@10: 0.8328
-MRR@10: 0.7236
-Retrieval time: 187.79 seconds
+Recall@20: 0.8824
+Recall@50: 0.9253
+MRR@10: 0.7235
+nDCG@10: 0.7290
+Retrieval time: 177.26 seconds
+Single-query latency (mean / p95): 44.27 / 51.42 ms
 
---- TF-IDF Validation Results ---
+--- Validation Results ---
 Queries evaluated: 1000
+Recall@1: 0.5547
+Recall@5: 0.7529
 Recall@10: 0.8169
-MRR@10: 0.7024
-Retrieval time: 46.8 seconds
+Recall@20: 0.8696
+Recall@50: 0.9188
+MRR@10: 0.7017
+nDCG@10: 0.7102
+Retrieval time: 46.55 seconds
+Single-query latency (mean / p95): 46.5 / 57.28 ms
 
-EXAMPLE QUERY WITH TOP 10 DUPLICATES - TEST 1
+--- Example Retrieved Questions ---
 
 ================================================================================
 ORIGINAL QUERY:

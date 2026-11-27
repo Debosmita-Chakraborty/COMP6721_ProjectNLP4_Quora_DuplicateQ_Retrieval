@@ -1,0 +1,35 @@
+{
+    "model": "TF-IDF",
+    "method": "TfidfVectorizer",
+    "indexing_time_seconds": 3.7652718749595806,
+    "development": {
+        "queries_evaluated": 4000,
+        "recall": {
+            "Recall@1": 0.5541399990083445,
+            "Recall@5": 0.7733053488913048,
+            "Recall@10": 0.8328203837951265,
+            "Recall@20": 0.8824465063980136,
+            "Recall@50": 0.925262463345478
+        },
+        "MRR@10": 0.7235155753968254,
+        "nDCG@10": 0.7290064720207858,
+        "retrieval_time_seconds": 177.25804241606966,
+        "mean_latency_ms": 44.27141326581477,
+        "p95_latency_ms": 51.415539253503084
+    },
+    "validation": {
+        "queries_evaluated": 1000,
+        "recall": {
+            "Recall@1": 0.5546646825396826,
+            "Recall@5": 0.7528920634920635,
+            "Recall@10": 0.816915873015873,
+            "Recall@20": 0.8695865079365079,
+            "Recall@50": 0.9187519841269841
+        },
+        "MRR@10": 0.7016746031746032,
+        "nDCG@10": 0.7101764212806893,
+        "retrieval_time_seconds": 46.550280540948734,
+        "mean_latency_ms": 46.50351879268419,
+        "p95_latency_ms": 57.283535081660375
+    }
+}

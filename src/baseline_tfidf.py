@@ -1,13 +1,23 @@
 from data_loader import load_dataset
 from data_split import split_dataset
 
+from pathlib import Path
+from contextlib import redirect_stdout
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import linear_kernel
 
 import numpy as np
 import time
+import json
 
-# Term Frequency–Inverse Document Frequency
+
+# Output directory
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+OUTPUT_DIR = BASE_DIR / "results" / "baselines" / "tfidf"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 1. Load dataset
 corpus, queries, qrels = load_dataset("dev")
@@ -35,10 +45,9 @@ corpus_vectors = vectorizer.fit_transform(corpus_texts)
 
 indexing_time = time.perf_counter() - start_time
 
-print("TF-IDF indexing time:", round(indexing_time, 2), "seconds")
-
 # 5. Retrieve the top K most similar questions
-def retrieve(query, query_id, k=10):
+
+def retrieve(query, query_id, k=50):
 
     # Convert query into a TF-IDF vector
     query_vector = vectorizer.transform([query])
@@ -60,10 +69,15 @@ def retrieve(query, query_id, k=10):
 
 
 # 6. Evaluate retrieval performance
-def evaluate(query_set, qrel_set, k=10):
 
-    recalls = []
+def evaluate(query_set, qrel_set):
+
+    ks = [1, 5, 10, 20, 50]
+
+    recalls = {k: [] for k in ks}
     reciprocal_ranks = []
+    ndcgs = []
+    latencies = []
 
     start_time = time.perf_counter()
 
@@ -74,41 +88,79 @@ def evaluate(query_set, qrel_set, k=10):
         if not relevant_docs:
             continue
 
-        # Retrieve similar questions
-        results = retrieve(query_text, query_id, k)
+        # Retrieve the top 50 questions
+        query_start = time.perf_counter()
+
+        results = retrieve(query_text, query_id, k=50)
+
+        latencies.append((time.perf_counter() - query_start) * 1000)
 
         # Calculate Recall@K
-        relevant_found = len(set(results) & relevant_docs)
-        recall = relevant_found / len(relevant_docs)
-        recalls.append(recall)
+        for k in ks:
+            relevant_found = len(set(results[:k]) & relevant_docs)
+            recalls[k].append(relevant_found / len(relevant_docs))
 
-        # Calculate Reciprocal Rank
+        # Calculate MRR@10
         reciprocal_rank = 0
 
-        for rank, doc_id in enumerate(results, start=1):
+        for rank, doc_id in enumerate(results[:10], start=1):
             if doc_id in relevant_docs:
                 reciprocal_rank = 1 / rank
                 break
 
         reciprocal_ranks.append(reciprocal_rank)
 
+        # Calculate nDCG@10
+        dcg = sum(
+            1 / np.log2(rank + 1)
+            for rank, doc_id in enumerate(results[:10], start=1)
+            if doc_id in relevant_docs
+        )
+
+        ideal = sum(
+            1 / np.log2(rank + 1)
+            for rank in range(1, min(len(relevant_docs), 10) + 1)
+        )
+
+        ndcgs.append(dcg / ideal)
+
     retrieval_time = time.perf_counter() - start_time
 
-    print("Queries evaluated:", len(recalls))
-    print("Recall@" + str(k) + ":", round(np.mean(recalls), 4))
-    print("MRR@" + str(k) + ":", round(np.mean(reciprocal_ranks), 4))
+    # Store metrics
+    metrics = {
+        "queries_evaluated": len(reciprocal_ranks),
+        "recall": {
+            f"Recall@{k}": float(np.mean(recalls[k]))
+            for k in ks
+        },
+        "MRR@10": float(np.mean(reciprocal_ranks)),
+        "nDCG@10": float(np.mean(ndcgs)),
+        "retrieval_time_seconds": retrieval_time,
+        "mean_latency_ms": float(np.mean(latencies)),
+        "p95_latency_ms": float(np.percentile(latencies, 95))
+    }
+
+    # Print results
+    print("Queries evaluated:", metrics["queries_evaluated"])
+
+    for name, value in metrics["recall"].items():
+        print(f"{name}: {value:.4f}")
+
+    print(f"MRR@10: {metrics['MRR@10']:.4f}")
+    print(f"nDCG@10: {metrics['nDCG@10']:.4f}")
+
     print("Retrieval time:", round(retrieval_time, 2), "seconds")
 
+    print(
+        "Single-query latency (mean / p95):",
+        round(metrics["mean_latency_ms"], 2), "/",
+        round(metrics["p95_latency_ms"], 2), "ms"
+    )
 
-# 7. Evaluate on development queries
-print("\n--- TF-IDF Development Results ---")
-evaluate(dev_queries, dev_qrels)
+    return metrics
 
 
-# 8. Evaluate on validation queries
-print("\n--- TF-IDF Validation Results ---")
-evaluate(val_queries, val_qrels)
-
+# 7. Inspect an example query
 
 def inspect_query(query_id, k=10):
 
@@ -122,7 +174,6 @@ def inspect_query(query_id, k=10):
     print("ORIGINAL QUERY:")
     print(query_text)
 
-    # Display the retrieved questions
     print("\nTOP", k, "RETRIEVED QUESTIONS:")
 
     query_vector = vectorizer.transform([query_text])
@@ -134,15 +185,54 @@ def inspect_query(query_id, k=10):
         score = scores[index]
 
         print("\nRank:", rank)
-        print("Similarity:", round(score, 4))
+        print("Similarity:", round(float(score), 4))
         print("Question:", corpus[doc_id]["text"])
 
-        # Show whether this question is a known relevant match
         if doc_id in qrels.get(query_id, {}):
             print("Known relevant match: YES")
         else:
             print("Known relevant match: NO")
 
-# Inspect one development query
-example_query_id = next(iter(dev_queries))
-inspect_query(example_query_id)
+
+# 8. Save evaluation results
+
+output_file = OUTPUT_DIR / "tfidf_results.txt"
+
+with open(output_file, "w", encoding="utf-8") as f:
+
+    with redirect_stdout(f):
+
+        print("TF-IDF RETRIEVAL EXPERIMENT")
+        print("=" * 80)
+
+        print("Indexing time:", round(indexing_time, 2), "seconds")
+
+        print("\n--- Development Results ---")
+        dev_metrics = evaluate(dev_queries, dev_qrels)
+
+        print("\n--- Validation Results ---")
+        val_metrics = evaluate(val_queries, val_qrels)
+
+        print("\n--- Example Retrieved Questions ---")
+
+        example_query_id = next(iter(dev_queries))
+        inspect_query(example_query_id)
+
+
+# 9. Save structured metrics separately
+
+metrics_file = OUTPUT_DIR / "tfidf_metrics.json"
+
+with open(metrics_file, "w", encoding="utf-8") as f:
+
+    json.dump({
+        "model": "TF-IDF",
+        "method": "TfidfVectorizer",
+        "indexing_time_seconds": indexing_time,
+        "development": dev_metrics,
+        "validation": val_metrics
+    }, f, indent=4)
+
+
+print("TF-IDF results saved to:", output_file)
+print("TF-IDF metrics saved to:", metrics_file)

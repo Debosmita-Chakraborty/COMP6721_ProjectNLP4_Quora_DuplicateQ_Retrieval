@@ -1,18 +1,32 @@
-BM25 indexing time: 9.73 seconds
+BM25 RETRIEVAL EXPERIMENT
+================================================================================
+Indexing time: 9.87 seconds
 
---- BM25 Development Results ---
+--- Development Results ---
 Queries evaluated: 4000
-Recall@10: 0.8508
-MRR@10: 0.7397
-Retrieval time: 24.3 seconds
+Recall@1: 0.5679
+Recall@5: 0.7938
+Recall@10: 0.8504
+Recall@20: 0.8928
+Recall@50: 0.9339
+MRR@10: 0.7400
+nDCG@10: 0.7466
+Retrieval time: 24.76 seconds
+Single-query latency (mean / p95): 6.17 / 8.87 ms
 
---- BM25 Validation Results ---
+--- Validation Results ---
 Queries evaluated: 1000
-Recall@10: 0.8391
-MRR@10: 0.7314
-Retrieval time: 6.29 seconds
+Recall@1: 0.5709
+Recall@5: 0.7848
+Recall@10: 0.8433
+Recall@20: 0.8834
+Recall@50: 0.9250
+MRR@10: 0.7279
+nDCG@10: 0.7354
+Retrieval time: 6.03 seconds
+Single-query latency (mean / p95): 6.01 / 8.6 ms
 
-EXAMPLE QUERY WITH TOP 10 DUPLICATES - TEST 1
+--- Example Retrieved Questions ---
 
 ================================================================================
 ORIGINAL QUERY:
@@ -21,51 +35,41 @@ What are the health benefits of doing pushups everyday?
 TOP 10 RETRIEVED QUESTIONS:
 
 Rank: 1
-BM25 Score: 10.7918
 Question: What are the health benefits of doing pull ups everyday?
 Known relevant match: YES
 
 Rank: 2
-BM25 Score: 8.949
 Question: Is it good to do pushups everyday?
 Known relevant match: NO
 
 Rank: 3
-BM25 Score: 7.222
 Question: What are the benefits of jogging everyday?
 Known relevant match: NO
 
 Rank: 4
-BM25 Score: 6.7348
 Question: What are the benefits of running everyday for an hour?
 Known relevant match: NO
 
 Rank: 5
-BM25 Score: 6.7238
 Question: What are the health benefits of fasting?
 Known relevant match: NO
 
 Rank: 6
-BM25 Score: 6.7238
 Question: What are the health benefits of pomegranate?
 Known relevant match: NO
 
 Rank: 7
-BM25 Score: 6.7238
 Question: What are the health benefits of honey?
 Known relevant match: NO
 
 Rank: 8
-BM25 Score: 6.7238
 Question: What are the health benefits of watermelon?
 Known relevant match: NO
 
 Rank: 9
-BM25 Score: 6.7238
 Question: What are the health benefits of tea?
 Known relevant match: NO
 
 Rank: 10
-BM25 Score: 6.7238
 Question: What are the health benefits of Turmeric?
 Known relevant match: NO

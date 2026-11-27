@@ -1,0 +1,35 @@
+{
+    "model": "BM25",
+    "method": "lucene",
+    "indexing_time_seconds": 9.868221333017573,
+    "development": {
+        "queries_evaluated": 4000,
+        "recall": {
+            "Recall@1": 0.5679293380026836,
+            "Recall@5": 0.7938111776458836,
+            "Recall@10": 0.8504479209638401,
+            "Recall@20": 0.8927503299029402,
+            "Recall@50": 0.9338562561335723
+        },
+        "MRR@10": 0.7400245039682539,
+        "nDCG@10": 0.7466304762063014,
+        "retrieval_time_seconds": 24.76376025006175,
+        "mean_latency_ms": 6.170892846334027,
+        "p95_latency_ms": 8.869802171830088
+    },
+    "validation": {
+        "queries_evaluated": 1000,
+        "recall": {
+            "Recall@1": 0.570890873015873,
+            "Recall@5": 0.7848404761904763,
+            "Recall@10": 0.8433337301587301,
+            "Recall@20": 0.8834170634920635,
+            "Recall@50": 0.9250257936507936
+        },
+        "MRR@10": 0.7279488095238095,
+        "nDCG@10": 0.7353994527958145,
+        "retrieval_time_seconds": 6.027543791919015,
+        "mean_latency_ms": 6.009194621583447,
+        "p95_latency_ms": 8.601433387957513
+    }
+}

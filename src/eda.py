@@ -14,12 +14,12 @@ from pathlib import Path
 # Output directories
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-FIGURES_DIR = BASE_DIR / "results" / "figures"
-RESULTS_DIR = BASE_DIR / "results"
 
+EDA_DIR = BASE_DIR / "results" / "eda"
+FIGURES_DIR = EDA_DIR / "figures"
+
+EDA_DIR.mkdir(parents=True, exist_ok=True)
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-
 
 # Load dataset
 corpus, queries, qrels = load_dataset("dev")
@@ -310,9 +310,7 @@ stats = {
 # 6. Save JSON report
 
 # Save the reports in results/.
-REPORT_DIR = RESULTS_DIR
-
-REPORT_DIR.mkdir(parents=True, exist_ok=True)
+REPORT_DIR = EDA_DIR
 
 (REPORT_DIR / "eda_statistics.json").write_text(
     json.dumps(stats, indent=2, default=lambda x: x.item()),

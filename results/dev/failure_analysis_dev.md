@@ -152,7 +152,7 @@
 
 **Query:** Is artificial consciousness possible?
 
-- Relevant (rank 23 in MPNet): Is self aware Artificial Intelligence possible?
+- Relevant (rank 22 in MPNet): Is self aware Artificial Intelligence possible?
 - Relevant (rank 35 in MPNet): Can artificial intelligence in a simulated reality become self-aware?
 - Relevant (rank >50 in MPNet): How can self-awareness theoretically affect an artificial intelligence in the real-world?
 - Relevant (rank >50 in MPNet): Could a self-aware artificial intelligence theoretically be "grown"?
