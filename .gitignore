@@ -1,2 +1,7 @@
 # Dataset
 data/
+
+# Python / run caches
+__pycache__/
+*.pyc
+cache/
